@@ -69,7 +69,7 @@ No se usan librerías de npm ni de terceros dentro del código de la aplicación
 
 ```bash
 # 1. Clonar
-git clone https://github.com/LizzuDev/emprendimiento-mvp.git
+git clone https://github.com/orienta-ovp-puce/emprendimiento-mvp.git
 cd emprendimiento-mvp
 
 # 2. Variables de entorno (nunca se suben a GitHub)
@@ -184,8 +184,24 @@ Costo variable estimado si se usa la IA de pago: **menos de USD 0,05 por aspiran
 
 Contacto del equipo: semestre5grupal@gmail.com · Profesor tutor: Ing. Francisco Rodríguez, MsC (frodriguez@puce.edu.ec).
 
+## Protección de datos personales
+
+Orienta cumple con la Ley Orgánica de Protección de Datos Personales del Ecuador (LOPDP, 2021) con tres medidas:
+
+- **Anonimato por defecto.** El test y el asistente Aurelio funcionan sin cuentas ni registro. La app nunca pide cédula, dirección, calificaciones, datos de salud ni ubicación.
+- **Consentimiento expreso.** El formulario opcional de asesoría solo se envía si el estudiante marca una casilla que viene **desmarcada**, después de leer el aviso y la [Política de privacidad](privacidad.html). Los contactos se conservan como máximo 6 meses.
+- **Seguridad y derecho de supresión.** La base de datos en Supabase usa Row Level Security: el público solo puede insertar, nunca leer. Las claves de la IA están en secretos del servidor, no en el código. El botón «Borrar mis datos» limpia el navegador, y las solicitudes de eliminación se atienden en semestre5grupal@gmail.com en menos de 48 horas.
+
+| Dato | Para qué | Dónde se guarda | Quién lo ve |
+| --- | --- | --- | --- |
+| Respuestas del test y métricas anónimas | Calcular el Top 3 y medir la usabilidad | Navegador y Supabase (`test_sessions`, `telemetry_events`) | El estudiante; métricas agregadas solo administradores |
+| Preguntas a Aurelio | Responder con la información oficial | Navegador y Supabase (`aurelio_queries`, `aurelio_cache`) | Administradores |
+| Contacto voluntario (nombre, colegio, teléfono, correo) | Asesoría de Admisiones, solo con consentimiento | Supabase (`student_leads`), máximo 6 meses | Solo administradores autenticados |
+
 ## Licencia
 
 Distribuido bajo licencia **MIT**. Ver [`LICENSE`](LICENSE).
 
-Proyecto académico de Emprendimiento Tecnológico; no es un producto oficial de la universidad.
+Proyecto académico de Emprendimiento Tecnológico (NRC 2667), PUCE, 2026. No es un producto oficial de la PUCE.
+
+Profesor tutor: Ing. Francisco Rodríguez, MsC.
