@@ -738,7 +738,13 @@ function renderResults() {
         </div>
       </div>
     </div>
+    <!-- Botón flotante de Aurelio (visible en todo momento al hacer scroll) -->
+    <button id="aurelio-fab" class="aurelio-fab" type="button" aria-label="Preguntas? Habla con Aurelio">
+      <span class="aurelio-fab-emoji" aria-hidden="true">🐻</span>
+      <span class="aurelio-fab-text">¿Preguntas? Habla con Aurelio</span>
+    </button>
   `;
+  iniciarAurelioFab();
 
   // Selector de carrera en el Podio Top 3
   document.querySelectorAll('.react-podium-card, .react-podium-btn-select').forEach(el => {
@@ -1118,6 +1124,24 @@ function updateChatAiStatus() {
   }
 }
 
+// Botón flotante de Aurelio: se muestra con texto unos segundos y luego queda solo el oso.
+let aurelioFabTimer = null;
+function iniciarAurelioFab() {
+  const fab = document.getElementById('aurelio-fab');
+  if (!fab) return;
+  fab.onclick = () => {
+    fab.classList.remove('compacto');
+    openChat();
+  };
+  fab.hidden = !!chatPanel && chatPanel.style.display === 'flex';
+  clearTimeout(aurelioFabTimer);
+  aurelioFabTimer = setTimeout(() => fab.classList.add('compacto'), 6000);
+}
+function mostrarAurelioFab(visible) {
+  const fab = document.getElementById('aurelio-fab');
+  if (fab) fab.hidden = !visible;
+}
+
 function openChat() {
   if (chatPanel) {
     const activeCareer = state.rankedCareers.find(c => c.key === state.activeCareerKey);
@@ -1132,6 +1156,7 @@ function openChat() {
       saveStorage('chatHistory', state.chatHistory);
     }
     chatPanel.style.display = 'flex';
+    mostrarAurelioFab(false);
     updateChatAiStatus();
     renderChatMessages();
     ajustarChatAlTeclado();
@@ -1161,6 +1186,7 @@ if (window.visualViewport) {
 
 function closeChat() {
   if (chatPanel) chatPanel.style.display = 'none';
+  mostrarAurelioFab(true);
 }
 
 function chatTimeLabel(ts) {

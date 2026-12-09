@@ -1567,3 +1567,44 @@ body.test-body {
   }
   .chat-msg { max-width: 92%; }
 }
+
+/* ========================================================
+   Botón flotante de Aurelio (encuesta de usabilidad: poco visible)
+   ======================================================== */
+.aurelio-fab {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 120;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 18px 10px 12px;
+  background: #00a8cc;
+  color: #ffffff;
+  border: 0;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 8px 22px rgba(0, 60, 90, 0.35);
+  transition: transform 0.2s ease, padding 0.3s ease;
+}
+.aurelio-fab[hidden] { display: none; }
+.aurelio-fab:hover { transform: translateY(-2px); }
+.aurelio-fab-emoji { font-size: 1.7rem; line-height: 1; }
+.aurelio-fab-text {
+  white-space: nowrap;
+  max-width: 260px;
+  overflow: hidden;
+  transition: max-width 0.4s ease, opacity 0.3s ease;
+}
+.aurelio-fab.compacto { padding: 10px 12px; }
+.aurelio-fab.compacto .aurelio-fab-text { max-width: 0; opacity: 0; }
+@media (max-width: 600px) {
+  .aurelio-fab { right: 14px; bottom: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .aurelio-fab, .aurelio-fab-text { transition: none; }
+}
